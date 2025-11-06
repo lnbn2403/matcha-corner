@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Matcha Corner — Menu</title>
+  <style>
+    :root{
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --accent: #2e7d32; /* xanh lá matcha đậm */
+      --accent-2: #4caf50;
+      --accent-light: #e8f5e9;
+      --muted: #4b5563;
+      --border: rgba(46,125,50,0.18);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: linear-gradient(180deg,#e8f5e9 0%, #f0fdf4 100%);
+      color:#1e293b;
+    }
+
+    header{background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:16px 22px;box-shadow:0 3px 6px rgba(0,0,0,0.05);position:sticky;top:0;z-index:10}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#81c784,#2e7d32);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 4px 8px rgba(46,125,50,0.3)}
+    .title{font-weight:700;font-size:18px;color:var(--accent)}
+    .subtitle{font-size:12px;color:var(--muted)}
+
+    main{padding:24px;max-width:1100px;margin:auto}
+    .grid{display:grid;grid-template-columns:1fr 350px;gap:24px}
+
+    .menu-card{background:var(--card);padding:18px 20px;border-radius:16px;border:1px solid var(--border);box-shadow:0 6px 18px rgba(46,125,50,0.05)}
+    .section-title{font-weight:700;color:var(--accent);margin:10px 0 12px}
+
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .product{background:var(--accent-light);border-radius:12px;border:1px solid var(--border);padding:10px;display:flex;align-items:center;gap:10px;transition:all 0.18s}
+    .product:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(46,125,50,0.08)}
+    .thumb{width:72px;height:72px;border-radius:10px;overflow:hidden;flex:0 0 72px}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .pmeta{flex:1}
+    .pname{font-weight:600}
+    .price{font-weight:800;color:var(--accent)}
+
+    .add-btn{background:var(--accent);color:white;border:none;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700}
+    .add-btn:active{transform:translateY(1px)}
+
+    .cart{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--border);box-shadow:0 6px 16px rgba(46,125,50,0.05);display:flex;flex-direction:column;gap:12px}
+    .cart h3{margin:0;color:var(--accent)}
+    .cart-list{flex:1;overflow:auto;max-height:420px}
+    .cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border)}
+    .qty{display:flex;align-items:center;gap:6px}
+    .btn-small{padding:4px 8px;border:1px solid var(--border);background:white;border-radius:6px;cursor:pointer}
+    .checkout{background:#1b5e20;color:white;font-weight:700;border:none;padding:10px;border-radius:10px;cursor:pointer}
+
+    .order-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .zalo-btn{background:#00a65a;color:white;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:800}
+    .form-btn{background:transparent;border:2px solid var(--accent);color:var(--accent);padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700}
+
+    footer{text-align:center;margin-top:16px;color:var(--muted);font-size:13px}
+
+    @media (max-width:960px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <div class="title">Matcha Corner</div>
+      <div class="subtitle">Matcha Latte & Ăn vặt — Tươi & Ngon</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button id="cartBtn" class="add-btn">Giỏ hàng (<span id="count">0</span>)</button>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="menu-card">
+      <h2 class="section-title">Đồ uống Matcha Latte</h2>
+      <div class="products" id="drinks"></div>
+
+      <h2 class="section-title">Ăn vặt</h2>
+      <div class="products" id="snacks"></div>
+
+      <h2 class="section-title">Combo</h2>
+      <div class="products" id="combos"></div>
+    </section>
+
+    <aside class="cart">
+      <h3>Giỏ hàng của bạn</h3>
+      <div class="cart-list" id="cart"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700">
+        <span>Tổng cộng:</span><span id="total">0 ₫</span>
+      </div>
+
+      <div class="order-actions">
+        <!-- Zalo button opens chat with the seller -->
+        <button class="zalo-btn" id="zaloOrder">Đặt qua Zalo</button>
+        <!-- Google Form button opens an order form (replace link in JS) -->
+        <button class="form-btn" id="formOrder">Gửi đơn qua Google Form</button>
+      </div>
+
+      <button class="checkout">Thanh toán (Demo)</button>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  © 2025 Matcha Corner — Tươi, Xanh, & Ngon như Lá Matcha 🌿
+</footer>
+
+<script>
+// --------- PRODUCTS (with sample images from Unsplash) ----------
+const drinks = [
+  {name:'Matcha Latte Ít Đường', price:22000, img:'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=60'},
+  {name:'Matcha Latte Không Đường', price:22000, img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=60'},
+  {name:'Matcha Sữa Hạt (Hạnh nhân / Óc chó)', price:23000, img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=60'},
+  {name:'Matcha Yến Mạch Mật Ong', price:24000, img:'https://images.unsplash.com/photo-1526318472351-c75fcf07010a?auto=format&fit=crop&w=400&q=60'},
+  {name:'Matcha Latte Truyền Thống', price:23000, img:'https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=400&q=60'},
+  {name:'Matcha Sữa Tươi Ngọt Nhẹ', price:22000, img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=60'},
+  {name:'Matcha Socola / Matcha Vani', price:25000, img:'https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=400&q=60'},
+];
+const snacks = [
+  {name:'Bánh Tráng Trộn Nội Khu', price:20000, img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=60'},
+  {name:'Xoài Lắc Chua Cay / Ít Đường', price:20000, img:'https://images.unsplash.com/photo-1604908177522-3d9c9326d3d1?auto=format&fit=crop&w=400&q=60'},
+];
+const combos = [
+  {name:'Combo Matcha + Ăn vặt (1 nước + 1 ăn vặt)', price:35000, img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=60'},
+  {name:'Combo Đặc Biệt: Bánh Tráng + Xoài Lắc + Matcha Latte', price:45000, img:'https://images.unsplash.com/photo-1548092372-2b5e1da9d3a0?auto=format&fit=crop&w=400&q=60'},
+];
+
+function renderList(list,id){
+  const container=document.getElementById(id);
+  container.innerHTML=list.map(p=>`
+    <div class=\"product\"> 
+      <div class=\"thumb\"><img src=\"${p.img}\" alt=\"${p.name}\"></div>
+      <div class=\"pmeta\"> <div class=\"pname\">${p.name}</div> <div class=\"price\">${p.price.toLocaleString()} ₫</div></div>
+      <button class=\"add-btn\" onclick=\"addToCart('${escapeHtml(p.name)}',${p.price})\">+</button>
+    </div>
+  `).join('');
+}
+function escapeHtml(text){return text.replace(/'/g,"\\'").replace(/"/g,'\"');}
+renderList(drinks,'drinks');renderList(snacks,'snacks');renderList(combos,'combos');
+
+// ----------------- CART LOGIC ------------------
+let cart=[];
+function addToCart(name,price){
+  const existing=cart.find(i=>i.name===name);
+  if(existing) existing.qty++;
+  else cart.push({name,price,qty:1});
+  updateCart();
+}
+function updateCart(){
+  const cartBox=document.getElementById('cart');
+  const count=document.getElementById('count');
+  const total=document.getElementById('total');
+  count.textContent=cart.reduce((s,i)=>s+i.qty,0);
+  if(cart.length===0){cartBox.innerHTML='<div>Chưa có món nào.</div>';total.textContent='0 ₫';return;}
+  cartBox.innerHTML=cart.map((i,idx)=>`
+    <div class=\"cart-item\">
+      <div style=\"flex:1;max-width:60%\">${i.name} <div style=\"font-size:12px;color:var(--muted)\">x ${i.qty}</div></div>
+      <div class=\"qty\"><button class=\"btn-small\" onclick=\"changeQty(${idx},-1)\">–</button><button class=\"btn-small\" onclick=\"changeQty(${idx},1)\">+</button></div>
+      <div style=\"min-width:80px;text-align:right\">${(i.price*i.qty).toLocaleString()} ₫</div>
+    </div>
+  `).join('');
+  total.textContent=cart.reduce((s,i)=>s+i.price*i.qty,0).toLocaleString()+' ₫';
+}
+function changeQty(idx,delta){ cart[idx].qty+=delta; if(cart[idx].qty<=0) cart.splice(idx,1); updateCart(); }
+
+// --------------- ORDER ACTIONS: ZALO + GOOGLE FORM ----------------
+// USER PHONE (provided): 0372920083
+const zaloPhone = '0372920083';
+// Zalo link format: https://zalo.me/<phone>
+const zaloLink = `https://zalo.me/${zaloPhone}`;
+
+// Google Form link: replace this with your real form URL
+let googleFormLink = 'https://forms.gle/REPLACE_WITH_YOUR_FORM';
+
+// When user clicks "Đặt qua Zalo", we open Zalo chat with a prefilled message containing the cart
+function openZaloOrder(){
+  if(cart.length===0){ if(!confirm('Giỏ hàng trống — vẫn mở Zalo để chat không?')) return; }
+  const items = cart.map(i=>`${i.name} x${i.qty} = ${(i.price*i.qty).toLocaleString()}₫`).join('%0A');
+  const total = `Tổng: ${cart.reduce((s,i)=>s+i.price*i.qty,0).toLocaleString()}₫`;
+  // Some Zalo clients accept the web link; we open the generic zalo.me link and rely on user to paste message
+  // Alternatively you can use a web-based deep link schema depending on platform.
+  const text = encodeURIComponent(`Xin chào! Mình muốn đặt hàng:%0A${items}%0A${total}`);
+  // Try opening Zalo chat link (this will open zalo.me). For some devices deep linking may be different.
+  window.open(`${zaloLink}?q=${text}`,'_blank');
+}
+
+// When user clicks Google Form, we open the form in a new tab. You should create a form with fields: name, phone, address, order details.
+function openFormOrder(){
+  if(googleFormLink.includes('REPLACE_WITH_YOUR_FORM')){
+    if(!confirm('Bạn chưa thay link Google Form. Mở trang mẫu để bạn tự tạo form không?')) return;
+    // open Google Forms homepage to let user create a form (user must be logged into Google). We can't auto-create a form here.
+    window.open('https://docs.google.com/forms/u/0/','_blank');
+    return;
+  }
+  // Build a prefilled URL (optional): many forms allow prefill via parameters; here we simply open the form.
+  window.open(googleFormLink,'_blank');
+}
+
+// Attach buttons
+document.getElementById('zaloOrder').addEventListener('click',openZaloOrder);
+document.getElementById('formOrder').addEventListener('click',openFormOrder);
+
+// Expose a small helper so you can set the Google Form link from console if desired
+window.setGoogleFormLink = function(link){ googleFormLink = link; console.log('Google Form link set to',link); }
+
+// initial render
+updateCart();
+</script>
+</body>
+</html>
